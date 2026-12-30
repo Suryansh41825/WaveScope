@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live Wi-Fi signal monitor for this laptop.">
+  <meta name="theme-color" content="#0a1230">
+  <title>WaveScope – Wi-Fi Signal Monitor</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <p class="brand">
+      <img src="/favicon.svg" alt="" width="30" height="30">
+      WaveScope
+    </p>
+    <p class="live" id="live" data-state="connecting">
+      <span class="live-dot"></span>
+      <span id="live-text">Starting…</span>
+    </p>
+  </header>
+
+  <main>
+    <div class="notice-slot" role="status">
+      <div class="notice" id="notice" hidden>
+        <p><strong id="notice-title"></strong> <span id="notice-text"></span></p>
+        <a id="notice-link" hidden></a>
+      </div>
+    </div>
+
+    <section class="hero" id="hero" data-quality="none" aria-label="Current signal">
+      <div class="readout">
+        <h1 id="network">Looking for Wi-Fi…</h1>
+        <p class="percent"><span id="signal">–</span><span class="percent-sign" id="percent-sign" hidden>%</span></p>
+        <p class="verdict">
+          <span class="quality" id="quality">Waiting for the first reading</span>
+          <span class="dbm" id="dbm" hidden><span id="dbm-value"></span> <span class="dbm-source" id="dbm-source"></span></span>
+        </p>
+      </div>
+
+      <div class="reach" aria-hidden="true">
+        <svg id="beam" viewBox="0 0 660 220"></svg>
+        <ol class="scale" id="scale">
+          <li data-level="Poor">Poor</li>
+          <li data-level="Moderate">Moderate</li>
+          <li data-level="Good">Good</li>
+          <li data-level="Excellent">Excellent</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="details">
+      <section class="panel graph" aria-labelledby="graph-title">
+        <div class="panel-head">
+          <h2 id="graph-title">Signal over time</h2>
+          <fieldset class="windows" id="windows">
+            <legend class="visually-hidden">Time range</legend>
+            <label><input type="radio" name="window" value="1" checked><span>1 min</span></label>
+            <label><input type="radio" name="window" value="5"><span>5 min</span></label>
+            <label><input type="radio" name="window" value="15"><span>15 min</span></label>
+          </fieldset>
+        </div>
+        <div class="plot">
+          <canvas id="chart" role="img" aria-label="Line graph of signal strength"></canvas>
+          <p class="plot-empty" id="plot-empty">The line starts with the first reading.</p>
+          <p class="tooltip" id="tooltip" hidden></p>
+        </div>
+      </section>
+
+      <div class="cards">
+        <section class="panel">
+          <h2 id="stats-title">Last minute</h2>
+          <dl class="stats">
+            <div><dt>Average</dt><dd id="average">–</dd></div>
+            <div><dt>Highest</dt><dd id="highest">–</dd></div>
+            <div><dt>Lowest</dt><dd id="lowest">–</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel">
+          <h2>Connection</h2>
+          <dl class="facts">
+            <div><dt>Status</dt><dd id="status">–</dd></div>
+            <div><dt>Channel</dt><dd id="channel">–</dd></div>
+            <div><dt>Band</dt><dd id="band">–</dd></div>
+            <div><dt>Standard</dt><dd id="standard">–</dd></div>
+            <div><dt>Link speed</dt><dd id="speed">–</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <noscript>WaveScope needs JavaScript to show live readings.</noscript>
+</body>
+</html>
