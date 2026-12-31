@@ -34,6 +34,7 @@ To use another port in PowerShell: `$env:PORT=4790; npm start`
 - Average, highest and lowest reading for the same period as the graph
 - A warning when the signal stays weak, Wi-Fi drops, or readings are unavailable
 - Detected devices on the same local network, refreshed every 30 seconds, with a manual rescan button
+- A "LAN devices detected" count in the Connection card (shows "Unavailable" if a scan fails)
 
 | Quality   | Signal     |
 | --------- | ---------- |

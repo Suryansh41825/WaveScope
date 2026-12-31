@@ -197,6 +197,7 @@ export async function scanDevices(deps, startedAt) {
     gateway: report.gateway,
     localAddress: report.localAddress,
     counts: report.counts,
+    deviceCount: report.counts.detected,
     devices: report.devices,
     method: 'active-lan-probe',
   };
@@ -214,6 +215,7 @@ const EMPTY_SNAPSHOT = {
   gateway: null,
   localAddress: null,
   counts: { detected: null, mine: null, others: null },
+  deviceCount: null,
   devices: [],
   method: 'active-lan-probe',
 };

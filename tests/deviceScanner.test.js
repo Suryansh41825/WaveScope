@@ -39,6 +39,7 @@ test('runs an active probe on the Wi-Fi segment and reports detected devices', a
 
   assert.equal(snapshot.status, 'completed');
   assert.deepEqual(snapshot.counts, { detected: 2, mine: 1, others: 1 });
+  assert.equal(snapshot.deviceCount, 2);
   assert.equal(snapshot.gateway, '192.168.1.1');
   assert.equal(snapshot.scanSubnet, '192.168.1.0/24');
   assert.equal(snapshot.devices[0].hostname, 'TEST-LAPTOP');
@@ -75,6 +76,7 @@ test('keeps the previous result when a scan fails', async () => {
   assert.equal(bad.status, 'error');
   assert.equal(bad.reason, 'probe-failed');
   assert.deepEqual(bad.counts, good.counts);
+  assert.equal(bad.deviceCount, good.deviceCount);
   assert.deepEqual(bad.devices, good.devices);
   assert.equal(bad.lastScanAt, good.lastScanAt);
   scanner.stop();

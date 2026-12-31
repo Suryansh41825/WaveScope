@@ -22,6 +22,17 @@ export function deviceCounts(snapshot) {
   return snapshot?.counts ?? { detected: null, mine: null, others: null };
 }
 
+// The Connection card row. A failed scan says "Unavailable" rather than a
+// dash; while the very first scan runs it says "Scanning…"; after that the
+// last real count stays visible while a new scan runs.
+export function lanCountLabel(snapshot) {
+  if (!snapshot) return '–';
+  if (snapshot.status === 'error') return 'Unavailable';
+  const count = snapshot.deviceCount ?? snapshot.counts?.detected;
+  if (typeof count === 'number') return String(count);
+  return snapshot.status === 'idle' ? '–' : 'Scanning…';
+}
+
 const ERROR_NOTES = {
   'not-connected': 'Wi-Fi is not connected, so there is no local network to scan. Connect, then rescan.',
   'not-windows': 'Device discovery needs Windows networking commands, which this system does not have.',

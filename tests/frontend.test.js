@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { chooseNotice } from '../frontend/js/notices.js';
-import { deviceCounts, deviceDisplayName, deviceScanLabel, deviceScanNote } from '../frontend/js/devices.js';
+import { deviceCounts, deviceDisplayName, deviceScanLabel, deviceScanNote, lanCountLabel } from '../frontend/js/devices.js';
 import { createWeakSignalDetector, describeStandard, summarise } from '../frontend/js/summary.js';
 
 const points = [
@@ -63,4 +63,16 @@ test('device scan status, counts and notes', () => {
   assert.deepEqual(deviceCounts(null), { detected: null, mine: null, others: null });
   assert.match(deviceScanNote({ status: 'error', reason: 'not-connected' }), /not connected/);
   assert.match(deviceScanNote({ status: 'completed' }), /not your router/);
+});
+
+test('LAN devices row: count, scanning, and Unavailable on failure', () => {
+  assert.equal(lanCountLabel({ status: 'completed', deviceCount: 6 }), '6');
+  assert.equal(lanCountLabel({ status: 'completed', deviceCount: 0 }), '0');
+  assert.equal(lanCountLabel({ status: 'scanning', deviceCount: 6 }), '6');
+  assert.equal(lanCountLabel({ status: 'scanning', deviceCount: null }), 'Scanning…');
+  assert.equal(lanCountLabel({ status: 'error', deviceCount: 6, reason: 'probe-failed' }), 'Unavailable');
+  assert.equal(lanCountLabel({ status: 'error', deviceCount: null }), 'Unavailable');
+  assert.equal(lanCountLabel({ status: 'idle', deviceCount: null }), '–');
+  assert.equal(lanCountLabel(null), '–');
+  assert.equal(lanCountLabel({ status: 'completed', counts: { detected: 4 } }), '4');
 });

@@ -1,6 +1,6 @@
 import { createBeam } from './beam.js';
 import { createChart } from './chart.js';
-import { deviceCounts, deviceDisplayName, deviceScanLabel, deviceScanNote } from './devices.js';
+import { deviceCounts, deviceDisplayName, deviceScanLabel, deviceScanNote, lanCountLabel } from './devices.js';
 import { chooseNotice } from './notices.js';
 import { connectStream } from './stream.js';
 import { createWeakSignalDetector, describeStandard, summarise } from './summary.js';
@@ -117,6 +117,7 @@ function renderDevices(snapshot) {
   const count = (value) => (value === null || value === undefined ? NONE : String(value));
 
   $('devices').dataset.status = snapshot.status;
+  setText('lan-count', lanCountLabel(snapshot));
   setText('device-status', deviceScanLabel(snapshot));
   setText('device-detected', count(counts.detected));
   setText('device-mine', count(counts.mine));

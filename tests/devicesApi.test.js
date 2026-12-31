@@ -68,6 +68,7 @@ test('GET /api/devices returns the current snapshot', async () => {
   assert.equal(res.status, 200);
   assert.equal(res.json.status, 'idle');
   assert.deepEqual(res.json.counts, { detected: null, mine: null, others: null });
+  assert.equal(res.json.deviceCount, null);
   assert.deepEqual(res.json.devices, []);
 });
 
@@ -107,6 +108,7 @@ test('a valid rescan returns 202 and concurrent rescans probe once', async () =>
   }
   assert.equal(snapshot.status, 'completed');
   assert.deepEqual(snapshot.counts, { detected: 2, mine: 1, others: 1 });
+  assert.equal(snapshot.deviceCount, 2);
   assert.equal(snapshot.devices[1].hostname, 'Phone-1');
 });
 
@@ -125,5 +127,7 @@ test('the stream carries device updates next to signal readings', async () => {
     if (text.includes('event: devices') && text.includes('event: reading')) break;
   }
   assert.match(text, /event: devices/);
+  const deviceEvent = JSON.parse(/event: devices\ndata: (.+)\n/.exec(text)[1]);
+  assert.ok('deviceCount' in deviceEvent);
   assert.match(text, /event: reading/);
 });

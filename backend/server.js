@@ -29,6 +29,7 @@ function unavailableSnapshot() {
     gateway: null,
     localAddress: null,
     counts: { detected: null, mine: null, others: null },
+    deviceCount: null,
     devices: [],
     method: 'active-lan-probe',
   };
