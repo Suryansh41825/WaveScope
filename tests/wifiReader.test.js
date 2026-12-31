@@ -10,6 +10,7 @@ test('reads every field of a connected network', () => {
     reason: null,
     ssid: 'Harbour House',
     signal: 82,
+    physicalAddress: '02:00:00:00:00:01',
     dbm: { value: -58, source: 'reported' },
     quality: 'Excellent',
     channel: 44,
@@ -67,6 +68,7 @@ test('understands translated Windows output', () => {
   assert.equal(reading.ssid, 'Café Süd');
   assert.equal(reading.signal, 61);
   assert.equal(reading.channel, 36);
+  assert.equal(reading.physicalAddress, '02:00:00:00:00:01');
   assert.equal(reading.radioType, '802.11ac');
   assert.equal(buildReading(netsh.germanDisconnected).status, 'disconnected');
 });

@@ -3,14 +3,14 @@
 const SILENCE_MS = 8000;
 const RETRY_MS = 3000;
 
-export function connectStream({ onHistory, onReading, onOffline }) {
+export function connectStream({ onHistory, onReading, onDevices, onOffline }) {
   let source = null;
   let lastMessage = Date.now();
 
   function handle(callback) {
     return (event) => {
       lastMessage = Date.now();
-      callback(JSON.parse(event.data));
+      if (callback) callback(JSON.parse(event.data));
     };
   }
 
@@ -20,6 +20,7 @@ export function connectStream({ onHistory, onReading, onOffline }) {
     source = new EventSource('/api/stream');
     source.addEventListener('history', handle(onHistory));
     source.addEventListener('reading', handle(onReading));
+    source.addEventListener('devices', handle(onDevices));
     source.addEventListener('error', () => {
       onOffline();
       // The browser retries by itself unless the connection was refused outright.

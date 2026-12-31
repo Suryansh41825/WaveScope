@@ -60,6 +60,15 @@ function parseStatus(fields, block, signal) {
   return 'disconnected';
 }
 
+function parsePhysicalAddress(fields) {
+  for (const [label, value] of fields) {
+    if (/bssid|ssid/.test(label)) continue;
+    // First MAC-shaped value that is not the access point's BSSID.
+    if (/^[0-9a-f]{2}(:[0-9a-f]{2}){5}$/i.test(value)) return value;
+  }
+  return null;
+}
+
 function parseInterface(block) {
   const fields = parseFields(block);
   const signal = parseSignal(fields);
@@ -68,6 +77,7 @@ function parseInterface(block) {
   return {
     status: parseStatus(fields, block, signal),
     ssid: fields.get('ssid') || null,
+    physicalAddress: parsePhysicalAddress(fields),
     signal,
     rssi: toNumber(fields.get('rssi')),
     channel: toNumber(fields.get(channelLabel)),

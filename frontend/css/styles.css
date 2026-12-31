@@ -413,14 +413,171 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
+/* Detected devices */
+
+.devices {
+  margin-top: 16px;
+}
+
+.devices-head {
+  margin-bottom: 6px;
+}
+
+.scan-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.scan-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.devices[data-status="completed"] .scan-status {
+  color: var(--text);
+}
+
+.devices[data-status="completed"] .scan-status::before {
+  background: var(--electric);
+}
+
+.devices[data-status="scanning"] .scan-status {
+  color: var(--glow);
+}
+
+.devices[data-status="scanning"] .scan-status::before {
+  background: var(--glow);
+  animation: scan-pulse 900ms ease-in-out infinite alternate;
+}
+
+.devices[data-status="error"] .scan-status {
+  color: var(--amber);
+}
+
+.devices[data-status="error"] .scan-status::before {
+  background: var(--amber);
+}
+
+@keyframes scan-pulse {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.rescan {
+  padding: 7px 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--navy);
+  color: var(--text);
+  font: 600 13px/1.4 var(--body);
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+
+.rescan:hover:not(:disabled) {
+  border-color: var(--electric);
+  background: #16245c;
+}
+
+.rescan:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.rescan:focus-visible,
+.devices summary:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+.device-stats {
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+}
+
+.device-stats dd {
+  white-space: nowrap;
+}
+
+.device-stats dd.time-value {
+  padding-top: 7px;
+  font-size: 19px;
+}
+
+.device-note {
+  max-width: 920px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.device-details {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.device-details summary {
+  width: max-content;
+  max-width: 100%;
+  color: var(--glow);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table-wrap {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.devices-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.devices-table th,
+.devices-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.devices-table th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.devices-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 /* The server is gone: what is on screen is old, so it steps back. */
 .stale .hero,
-.stale .details {
+.stale .details,
+.stale .devices {
   opacity: 0.45;
 }
 
 .hero,
-.details {
+.details,
+.devices {
   transition: opacity 300ms ease;
 }
 
@@ -446,6 +603,10 @@ h2 {
 
   .plot-empty {
     right: 12px;
+  }
+
+  .device-stats {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
   }
 }
 

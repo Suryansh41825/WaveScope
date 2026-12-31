@@ -92,3 +92,32 @@ export const locationDenied = [
 
 export const serviceStopped = 'The Wireless AutoConfig Service (wlansvc) is not running.\r\n';
 export const noAdapter = 'There is no wireless interface on the system.\r\n';
+
+
+export const routePrint = `
+Interface List
+ 15...02-00-00-00-00-01 ......Example Wi-Fi Adapter
+
+IPv4 Route Table
+Active Routes:
+Network Destination        Netmask          Gateway       Interface  Metric
+          0.0.0.0          0.0.0.0      192.168.1.1    192.168.1.20     50
+        192.168.1.0    255.255.255.0         On-link    192.168.1.20    306
+===========================================================================
+`;
+
+export const arpText = `
+Interface: 192.168.1.20 --- 0xf
+  Internet Address      Physical Address      Type
+  192.168.1.1           02-00-00-00-00-02     dynamic
+  192.168.1.5           02-00-00-00-00-05     dynamic
+  192.168.1.5           02-00-00-00-00-05     dynamic
+  192.168.1.8           02-00-00-00-00-05     dynamic
+  192.168.1.9           00-00-00-00-00-00     incomplete
+  192.168.1.255         ff-ff-ff-ff-ff-ff     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+
+Interface: 10.0.0.20 --- 0xc
+  Internet Address      Physical Address      Type
+  10.0.0.5            02-00-00-00-00-99     dynamic
+`;

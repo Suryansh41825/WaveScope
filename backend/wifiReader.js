@@ -9,7 +9,7 @@ const TIMEOUT_MS = 5000;
 // private to this command.
 const COMMAND = 'chcp 65001>nul & "%SystemRoot%\\System32\\netsh.exe" wlan show interfaces';
 
-function runNetsh() {
+export function runNetsh() {
   return new Promise((resolve, reject) => {
     execFile(
       process.env.ComSpec || 'cmd.exe',

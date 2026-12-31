@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { createDeviceScanner } from './deviceScanner.js';
 import { createMonitor } from './monitor.js';
 import { createServer } from './server.js';
 import { readWifi } from './wifiReader.js';
@@ -12,7 +13,10 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 }
 
 const url = `http://localhost:${port}`;
-const server = createServer(createMonitor({ read: () => readWifi() }));
+const server = createServer(
+  createMonitor({ read: () => readWifi() }),
+  createDeviceScanner(),
+);
 
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE') {

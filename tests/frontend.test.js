@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { chooseNotice } from '../frontend/js/notices.js';
+import { deviceCounts, deviceDisplayName, deviceScanLabel, deviceScanNote } from '../frontend/js/devices.js';
 import { createWeakSignalDetector, describeStandard, summarise } from '../frontend/js/summary.js';
 
 const points = [
@@ -45,4 +46,21 @@ test('names Wi-Fi standards', () => {
   assert.equal(describeStandard('802.11n'), 'Wi-Fi 4 (802.11n)');
   assert.equal(describeStandard('802.11g'), '802.11g');
   assert.equal(describeStandard(null), null);
+});
+
+test('labels devices without inventing names', () => {
+  assert.equal(deviceDisplayName({ hostname: 'Phone-1', isLocal: false }), 'Phone-1');
+  assert.equal(deviceDisplayName({ hostname: null, isLocal: false }), 'Unknown device');
+  assert.equal(deviceDisplayName({ hostname: 'TEST-LAPTOP', isLocal: true }), 'TEST-LAPTOP (this laptop)');
+  assert.equal(deviceDisplayName({ hostname: null, isLocal: true }), 'This laptop');
+});
+
+test('device scan status, counts and notes', () => {
+  assert.equal(deviceScanLabel({ status: 'scanning' }), 'Scanning…');
+  assert.equal(deviceScanLabel({ status: 'completed' }), 'Completed');
+  assert.equal(deviceScanLabel(null), 'Not scanned yet');
+  assert.deepEqual(deviceCounts({ counts: { detected: 3, mine: 1, others: 2 } }), { detected: 3, mine: 1, others: 2 });
+  assert.deepEqual(deviceCounts(null), { detected: null, mine: null, others: null });
+  assert.match(deviceScanNote({ status: 'error', reason: 'not-connected' }), /not connected/);
+  assert.match(deviceScanNote({ status: 'completed' }), /not your router/);
 });

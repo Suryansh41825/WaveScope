@@ -91,6 +91,40 @@
         </section>
       </div>
     </div>
+
+    <section class="panel devices" id="devices" data-status="idle" aria-labelledby="devices-title">
+      <div class="panel-head devices-head">
+        <h2 id="devices-title">
+          Connected Devices
+          <span class="scan-status" id="device-status">Not scanned yet</span>
+        </h2>
+        <button class="rescan" id="rescan" type="button">Rescan</button>
+      </div>
+
+      <dl class="stats device-stats">
+        <div><dt>Detected devices</dt><dd id="device-detected">–</dd></div>
+        <div><dt>My device</dt><dd id="device-mine">–</dd></div>
+        <div><dt>Other devices</dt><dd id="device-others">–</dd></div>
+        <div><dt>Last scanned</dt><dd class="time-value" id="device-scanned">–</dd></div>
+      </dl>
+
+      <p class="device-note" id="device-note">Waiting for the first scan.</p>
+
+      <details class="device-details">
+        <summary>Show detected devices</summary>
+        <div class="table-wrap">
+          <table class="devices-table">
+            <caption class="visually-hidden">Devices detected on the local network</caption>
+            <thead>
+              <tr><th scope="col">Device</th><th scope="col">IP Address</th><th scope="col">MAC Address</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody id="device-rows">
+              <tr><td colspan="4">No scan results yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
   </main>
 
   <noscript>WaveScope needs JavaScript to show live readings.</noscript>

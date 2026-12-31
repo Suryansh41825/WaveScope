@@ -1,5 +1,6 @@
 import { createBeam } from './beam.js';
 import { createChart } from './chart.js';
+import { deviceCounts, deviceDisplayName, deviceScanLabel, deviceScanNote } from './devices.js';
 import { chooseNotice } from './notices.js';
 import { connectStream } from './stream.js';
 import { createWeakSignalDetector, describeStandard, summarise } from './summary.js';
@@ -27,7 +28,7 @@ const updateBeam = createBeam($('beam'));
 const chart = createChart($('chart'), $('tooltip'));
 const detectWeakSignal = createWeakSignalDetector();
 
-const state = { points: [], reading: null, weak: false, online: true, minutes: 1 };
+const state = { points: [], reading: null, devices: null, weak: false, online: true, minutes: 1 };
 
 function setText(id, text) {
   if ($(id).textContent !== text) $(id).textContent = text;
@@ -102,11 +103,55 @@ function renderLive() {
   const { online, reading } = state;
   $('live').dataset.state = online ? (reading ? 'live' : 'connecting') : 'offline';
   document.body.classList.toggle('stale', !online);
+  if (state.devices) renderDevices(state.devices);
   if (!online) setText('live-text', reading ? `Last reading ${formatTime(reading.time)}` : 'Offline');
   else if (reading) setText('live-text', `Live, updated ${formatTime(reading.time)}`);
 }
 
 const formatTime = (time) => new Date(time).toLocaleTimeString();
+
+function renderDevices(snapshot) {
+  if (!snapshot) return;
+  state.devices = snapshot;
+  const counts = deviceCounts(snapshot);
+  const count = (value) => (value === null || value === undefined ? NONE : String(value));
+
+  $('devices').dataset.status = snapshot.status;
+  setText('device-status', deviceScanLabel(snapshot));
+  setText('device-detected', count(counts.detected));
+  setText('device-mine', count(counts.mine));
+  setText('device-others', count(counts.others));
+  setText('device-scanned', snapshot.lastScanAt ? formatTime(snapshot.lastScanAt) : NONE);
+  setText('device-note', deviceScanNote(snapshot));
+
+  const button = $('rescan');
+  button.disabled = !state.online || snapshot.status === 'scanning';
+  setText('rescan', snapshot.status === 'scanning' ? 'Scanning…' : 'Rescan');
+
+  const rows = $('device-rows');
+  rows.replaceChildren();
+  const devices = snapshot.devices ?? [];
+  if (devices.length === 0) {
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.colSpan = 4;
+    cell.textContent = snapshot.status === 'error' ? 'No devices from the last scan.' : 'No scan results yet.';
+    row.append(cell);
+    rows.append(row);
+    return;
+  }
+
+  for (const device of devices) {
+    const row = document.createElement('tr');
+    const values = [deviceDisplayName(device), device.ip, device.mac ?? NONE, 'Detected'];
+    for (const value of values) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    }
+    rows.append(row);
+  }
+}
 
 function renderTitle() {
   const { online, reading } = state;
@@ -140,6 +185,10 @@ connectStream({
     state.points = state.points.filter((point) => point.time > reading.time - KEEP_MS);
     showReading(reading);
   },
+  onDevices(snapshot) {
+    state.online = true;
+    renderDevices(snapshot);
+  },
   onOffline() {
     state.online = false;
     renderNotice();
@@ -151,4 +200,18 @@ connectStream({
 $('windows').addEventListener('change', (event) => {
   state.minutes = Number(event.target.value);
   renderHistory();
+});
+
+$('rescan').addEventListener('click', async () => {
+  if (state.devices) renderDevices({ ...state.devices, status: 'scanning' });
+  try {
+    const response = await fetch('/api/devices/rescan', {
+      method: 'POST',
+      headers: { 'X-WaveScope-Action': 'rescan' },
+    });
+    if (response.ok) renderDevices(await response.json());
+    else if (state.devices) renderDevices(state.devices);
+  } catch {
+    if (state.devices) renderDevices(state.devices);
+  }
 });
